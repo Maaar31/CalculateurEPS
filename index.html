@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Sportif - Orojet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🏆 Calculateur Sportif</h1>
+            <p>Entrez vos performances pour obtenir votre note.</p>
+        </header>
+
+        <main>
+            <!-- Sélection du Genre -->
+            <section class="gender-selection">
+                <h2>Genre</h2>
+                <div class="radio-group">
+                    <label class="radio-card">
+                        <input type="radio" name="gender" value="F" checked>
+                        <span class="card-content">
+                            <span class="label">Femme</span>
+                        </span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="gender" value="G">
+                        <span class="card-content">
+                            <span class="label">Homme</span>
+                        </span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Formulaire -->
+            <form id="calcForm">
+                <div class="input-group">
+                    <label for="echauffement">Échauffement (m)</label>
+                    <input type="number" id="echauffement" placeholder="Ex: 200" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="preparation">Préparation (m)</label>
+                    <input type="number" id="preparation" placeholder="Ex: 150" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="pdf_2nages">50m 2 nages (s)</label>
+                    <input type="number" id="pdf_2nages" step="0.1" placeholder="Temps en secondes" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="crawl">50m Crawl (s)</label>
+                    <input type="number" id="crawl" step="0.1" placeholder="Temps en secondes" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="coups_bras">Nombre de coups de bras</label>
+                    <input type="number" id="coups_bras" placeholder="Nombre entier" required>
+                </div>
+
+                <!-- Le calcul se fera automatiquement, mais on met un bouton pour l'UX mobile ou explicite -->
+                <button type="button" id="btn-calc">Calculer</button>
+            </form>
+
+            <!-- Résultat -->
+            <section id="result" class="result-card hidden">
+                <h2>Résultat Final</h2>
+                <div class="score-display">
+                    <span id="score-value">--</span><span class="max-score">/20</span>
+                </div>
+                <div class="appreciation" id="appreciation">--</div>
+
+                <details class="details-logs">
+                    <summary>Voir les détails</summary>
+                    <ul id="details-list"></ul>
+                </details>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
